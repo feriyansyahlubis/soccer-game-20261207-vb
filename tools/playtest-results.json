@@ -1,0 +1,126 @@
+{
+  "results": {
+    "1-cover.jpg": {
+      "bytes": 86197,
+      "probe": {
+        "phase": "play",
+        "clock": 72,
+        "score": {
+          "merah": 1,
+          "biru": 0
+        },
+        "goals": [],
+        "stats": {
+          "passes": 0,
+          "shots": 0,
+          "tackles": 0
+        },
+        "carrier": "Rian",
+        "controlled": "Rian",
+        "fps": 56
+      }
+    },
+    "2-shoot.jpg": {
+      "bytes": 86854,
+      "probe": {
+        "phase": "play",
+        "clock": 96,
+        "score": {
+          "merah": 1,
+          "biru": 1
+        },
+        "goals": [],
+        "stats": {
+          "passes": 0,
+          "shots": 0,
+          "tackles": 0
+        },
+        "carrier": null,
+        "controlled": "Rian",
+        "fps": 58
+      }
+    },
+    "3-celebrate.jpg": {
+      "bytes": 103845,
+      "probe": {
+        "phase": "goal",
+        "clock": 105,
+        "score": {
+          "merah": 2,
+          "biru": 1
+        },
+        "goals": [],
+        "stats": {
+          "passes": 0,
+          "shots": 0,
+          "tackles": 0
+        },
+        "carrier": "Rian",
+        "controlled": "Rian",
+        "fps": 37
+      }
+    },
+    "4-fulltime.jpg": {
+      "bytes": 65333,
+      "probe": {
+        "phase": "fulltime",
+        "clock": 120,
+        "score": {
+          "merah": 3,
+          "biru": 2
+        },
+        "goals": [],
+        "stats": {
+          "passes": 0,
+          "shots": 0,
+          "tackles": 0
+        },
+        "carrier": "Rian",
+        "controlled": "Rian",
+        "fps": 56
+      }
+    },
+    "interactive": {
+      "phase": "play",
+      "clock": 3.6664999999999943,
+      "score": {
+        "merah": 0,
+        "biru": 0
+      },
+      "goals": [],
+      "stats": {
+        "passes": 2,
+        "shots": 1,
+        "tackles": 0
+      },
+      "carrier": "Tegar",
+      "controlled": "Rian",
+      "fps": 49
+    },
+    "demoFullTime": {
+      "phase": "fulltime",
+      "clock": 120,
+      "score": {
+        "merah": 0,
+        "biru": 1
+      },
+      "goals": [
+        {
+          "team": "biru",
+          "clock": 94.11680000000014,
+          "scorer": "Ilham"
+        }
+      ],
+      "stats": {
+        "passes": 13,
+        "shots": 8,
+        "tackles": 0
+      },
+      "carrier": "Dimas",
+      "controlled": "Dimas",
+      "fps": 33
+    }
+  },
+  "consoleErrors": [],
+  "failedRequests": []
+}
