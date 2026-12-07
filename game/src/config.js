@@ -34,7 +34,7 @@ export const DRIBBLE_KICK = 260; // small nudge a carrier gives the ball each st
 
 // AI tuning.
 export const AI_REACT = 0.12; // seconds between AI decisions
-export const AI_SHOOT_RANGE = 420; // px from goal centre where AI starts shooting
+export const AI_SHOOT_RANGE = 600; // px from goal centre where AI starts shooting
 export const AI_PASS_PRESSURE = 70; // px: nearest opponent closer than this triggers a pass
 export const AI_PASS_COOLDOWN = 1.1; // seconds between AI passes (stops pass ping-pong)
 export const KEEPER_LINE = 26; // px in front of the goal line the keeper guards

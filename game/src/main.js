@@ -165,8 +165,11 @@ function frame(now) {
     clock: match.clock,
     score: { ...match.score },
     goals: match.goals.map((g) => ({ ...g })),
+    shotLog: match.shotLog.map((g) => ({ ...g })),
     stats: { ...match.stats },
     carrier: match.carrier ? match.carrier.name : null,
+    ball: { x: Math.round(match.ball.x), y: Math.round(match.ball.y), z: Math.round(match.ball.z || 0), vx: Math.round(match.ball.vx), vy: Math.round(match.ball.vy), kind: match.ball.kind || 'loose', lastKicker: match.ball.lastKicker ? match.ball.lastKicker.name : null },
+    players: match.players.map((pl) => ({ name: pl.name, x: Math.round(pl.x), y: Math.round(pl.y), dec: pl.aiDecision ? (pl.aiDecision.action || 'move') : null })),
     controlled: match.controlled ? match.controlled.name : null,
     fps: fpsFrames > 0 ? Math.round(fpsFrames / Math.max(0.001, fpsAccum)) : 0,
   };

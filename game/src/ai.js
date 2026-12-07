@@ -35,16 +35,19 @@ export function supportSpot(player, ball, team, mates) {
     const dir = team.attacks > 0 ? 1 : -1;
     return { x: g.x + dir * KEEPER_LINE, y: clampY(ball.y * 0.55 + g.y * 0.45) };
   }
-  // Wingers: one goal-side of the ball, one in space up the pitch.
+  // Wingers: one goal-side of the ball, one in space up the pitch — but
+  // never standing on the shooting lane, or the ball carrier's shot dies
+  // on their own teammate's feet. Each winger holds a lane offset from the
+  // straight line between the ball and the goal they attack.
   const up = team.attacks > 0 ? 1 : -1;
-  const lane = idx === 1 ? 0.26 : 0.74;
   const behind = ball.x - up * 130;
   const ahead = ball.x + up * 190;
   const x = idx === 1 ? behind : ahead;
-  return {
-    x: clampX(x),
-    y: PITCH.y + PITCH.h * lane + (ball.y - (PITCH.y + PITCH.h / 2)) * 0.25,
-  };
+  const target = goalCentre(team);
+  const t = Math.abs(target.x - ball.x) > 1 ? (x - ball.x) / (target.x - ball.x) : 0;
+  const lineY = ball.y + (target.y - ball.y) * t;
+  const off = idx === 1 ? -80 : 80;
+  return { x: clampX(x), y: clampY(lineY + off) };
 }
 
 function clampX(x) {
@@ -69,6 +72,21 @@ export function decideAi(player, ctx, dt) {
   const hasBall = carrier === player;
   const myTeamHasBall = carrier && carrier.teamId === player.teamId;
 
+  // A pass is in flight and nobody owns the ball: the teammate it is meant
+  // for runs to meet it instead of watching it roll to the fence.
+  if (!carrier && ball.kind === 'pass' && player.slot !== 0) {
+    const ix = ball.x + ball.vx * 0.3;
+    const iy = ball.y + ball.vy * 0.3;
+    const myD = dist(player.x, player.y, ix, iy);
+    const mateD = Math.min(
+      ...mates.filter((m) => m.slot !== 0).map((m) => dist(m.x, m.y, ix, iy)),
+      Infinity,
+    );
+    if (myD <= mateD) {
+      return { move: { x: clampX(ix), y: clampY(iy) }, speed: SPRINT_SPEED, action: 'none' };
+    }
+  }
+
   if (player.slot === 0) {
     // ---- Keeper: guard the line, rush a close loose ball, smother shots. ----
     const g = ownGoalCentre(team);
@@ -91,7 +109,7 @@ export function decideAi(player, ctx, dt) {
     if (shotComing) {
       // Reaction time: the keeper is human and needs a beat to read the shot.
       if (!player.shotSeenAt) player.shotSeenAt = ctx.time;
-      if (ctx.time - player.shotSeenAt < 0.35) {
+      if (ctx.time - player.shotSeenAt < 0.45) {
         const guardY = clampY(ball.y * 0.55 + g.y * 0.45);
         return { move: { x: g.x + dir * KEEPER_LINE, y: guardY }, speed: WALK_SPEED, action: 'none' };
       }
@@ -104,7 +122,7 @@ export function decideAi(player, ctx, dt) {
         if (t > 0 && t < 1.2) ty = clampY(ball.y + ball.vy * t);
       }
       const cx = g.x + dir * Math.min(90, Math.abs(ball.x - g.x));
-      return { move: { x: cx, y: ty }, speed: 210, action: 'none' };
+      return { move: { x: cx, y: ty }, speed: 180, action: 'none' };
     }
     if (ballDist < 170 && !carrier) {
       // Rush a close loose ball.
@@ -171,17 +189,24 @@ export function decideAi(player, ctx, dt) {
   const myDist = dist(player.x, player.y, carrierPos.x, carrierPos.y);
   const mateDist = Math.min(...mates.filter((m) => m.slot !== 0).map((m) => dist(m.x, m.y, carrierPos.x, carrierPos.y)));
   if (myDist <= mateDist) {
-    // Press: run at the carrier, slightly goal-side to cut the shooting lane.
-    const g = ownGoalCentre(team);
-    const px = carrierPos.x + (g.x - carrierPos.x) * 0.08;
-    const py = carrierPos.y + (g.y - carrierPos.y) * 0.08;
-    return { move: { x: px, y: py }, speed: SPRINT_SPEED, action: 'none' };
+    // Press: run straight at the ball carrier (or the loose ball). Aiming
+    // past the ball toward our own goal made two pressers run into each
+    // other and stall around a loose ball.
+    return { move: { x: carrierPos.x, y: carrierPos.y }, speed: SPRINT_SPEED, action: 'none' };
   }
-  // Cover: drop between the ball and our goal.
+  // Cover: drop between the ball and our goal — a step off the direct
+  // shooting lane, so a well-placed shot can beat the cover as well as the
+  // keeper instead of dying on a defender's feet every time.
   const g = ownGoalCentre(team);
   const cx = ball.x + (g.x - ball.x) * 0.35;
   const cy = ball.y + (g.y - ball.y) * 0.35;
-  return { move: { x: clampX(cx), y: clampY(cy) }, speed: WALK_SPEED, action: 'none' };
+  const dx = g.x - ball.x;
+  const dy = g.y - ball.y;
+  const len = Math.hypot(dx, dy) || 1;
+  const side = player.slot === 1 ? 1 : -1;
+  const ox = (-dy / len) * 48 * side;
+  const oy = (dx / len) * 48 * side;
+  return { move: { x: clampX(cx + ox), y: clampY(cy + oy) }, speed: WALK_SPEED, action: 'none' };
 }
 
 // Apply an AI decision: move the player and return any action to perform.

@@ -62,6 +62,8 @@ export function createMatch(options = {}) {
     speed: options.speed || 1,
     goals: [], // log of goals for the self-test
     stats: { passes: 0, shots: 0, tackles: 0 },
+    shotLog: [], // outcome of every shot: goal / saved by X / post / wall / died
+    shotInFlight: null,
     lastPassAt: -10, // match time of the last pass (AI pass cooldown)
     aiTimer: 0,
   };
@@ -212,6 +214,9 @@ export function doPass(state, player, target) {
   state.ball.vy = (ldy / ld) * speed;
   state.ball.vz = 0;
   state.ball.z = 0;
+  state.ball.kind = 'pass';
+  state.ball.lastKicker = player;
+  state.ball.kickAt = state.time;
   state.carrier = null;
   state.stats.passes++;
   state.lastPassAt = state.time;
@@ -230,8 +235,12 @@ export function doShoot(state, player, power, aim) {
   // A hard shot rises off the turf — but stays low enough to be saved.
   state.ball.vz = 80 + power * 160;
   state.ball.z = 1;
+  state.ball.kind = 'shot';
+  state.ball.lastKicker = player;
+  state.ball.kickAt = state.time;
   state.carrier = null;
   state.stats.shots++;
+  state.shotInFlight = { team: player.teamId, clock: state.clock };
   state.sounds.kick(power);
   return true;
 }
@@ -431,32 +440,61 @@ function updateCarrier(state, dt) {
 function updateBallAndPossession(state, dt) {
   if (state.carrier) return;
   const result = stepBall(state.ball, dt, (kind) => {
-    if (kind === 'wall' || kind === 'post') state.sounds.bounce();
+    if (kind === 'wall' || kind === 'post') {
+      state.sounds.bounce();
+      state.ball.kind = 'loose';
+    }
   });
   if (result === 'goal-left' || result === 'goal-right') {
     onGoal(state, result === 'goal-left' ? 'biru' : 'merah');
     return;
   }
-  // Possession: the nearest player in reach traps a loose ball.
+  if ((result === 'bounce' || result === 'post') && state.shotInFlight) {
+    state.shotLog.push({ outcome: result, team: state.shotInFlight.team, clock: state.clock });
+    state.shotInFlight = null;
+  }
+  // Possession: the nearest player in reach traps a loose ball. A fast SHOT
+  // is hard to trap — a rocket only stops if it is right at your feet — but
+  // a pass is meant to be received, so it traps at normal reach.
+  const ballSpeed = Math.hypot(state.ball.vx, state.ball.vy);
+  const reach = state.ball.kind === 'shot' && ballSpeed > 400 ? 16 : PLAYER_R + BALL_R + 8;
   let best = null;
   let bestD = Infinity;
   for (const p of state.players) {
     const d = dist(p.x, p.y, state.ball.x, state.ball.y);
+    // The kicker cannot catch his own kick while it is still at his feet:
+    // without this, a hard shot is re-trapped by its shooter on the next
+    // frame, before it has travelled beyond trap reach. The grace lasts
+    // 0.35 s — after that he may win the ball back like anyone else, so a
+    // loose ball can never sit untrapped beside its kicker.
+    if (p === state.ball.lastKicker && state.time - (state.ball.kickAt || 0) < 0.35) continue;
     if (d < bestD) {
       bestD = d;
       best = p;
     }
   }
-  if (best && bestD < PLAYER_R + BALL_R + 8) {
+  if (best && bestD < reach) {
     if (tryTrap(best, state.ball)) {
+      state.ball.kind = 'held';
+      if (state.shotInFlight) {
+        state.shotLog.push({ outcome: `saved:${best.name}`, team: state.shotInFlight.team, clock: state.clock });
+        state.shotInFlight = null;
+      }
       const prev = state.carrier;
       state.carrier = best;
       if (prev && prev.teamId !== best.teamId) state.stats.tackles++;
     }
+  } else if (state.shotInFlight && Math.hypot(state.ball.vx, state.ball.vy) < 8) {
+    state.shotLog.push({ outcome: 'died', team: state.shotInFlight.team, clock: state.clock });
+    state.shotInFlight = null;
   }
 }
 
 function onGoal(state, scoringTeamId) {
+  if (state.shotInFlight) {
+    state.shotLog.push({ outcome: 'goal', team: state.shotInFlight.team, clock: state.clock });
+    state.shotInFlight = null;
+  }
   const scorer = state.carrier || state.players.find((p) => p.teamId === scoringTeamId && p.slot === 1);
   state.score[scoringTeamId]++;
   state.lastScorer = scorer;

@@ -10,14 +10,62 @@
           "biru": 0
         },
         "goals": [],
+        "shotLog": [],
         "stats": {
           "passes": 0,
           "shots": 0,
           "tackles": 0
         },
         "carrier": "Rian",
+        "ball": {
+          "x": 793,
+          "y": 339,
+          "z": 0,
+          "vx": 0,
+          "vy": 0,
+          "kind": "loose",
+          "lastKicker": null
+        },
+        "players": [
+          {
+            "name": "Bagas",
+            "x": 156,
+            "y": 370,
+            "dec": null
+          },
+          {
+            "name": "Rian",
+            "x": 771,
+            "y": 335,
+            "dec": null
+          },
+          {
+            "name": "Dimas",
+            "x": 586,
+            "y": 493,
+            "dec": null
+          },
+          {
+            "name": "Fajar",
+            "x": 1124,
+            "y": 370,
+            "dec": null
+          },
+          {
+            "name": "Ilham",
+            "x": 879,
+            "y": 392,
+            "dec": null
+          },
+          {
+            "name": "Tegar",
+            "x": 662,
+            "y": 282,
+            "dec": null
+          }
+        ],
         "controlled": "Rian",
-        "fps": 56
+        "fps": 38
       }
     },
     "2-shoot.jpg": {
@@ -30,14 +78,62 @@
           "biru": 1
         },
         "goals": [],
+        "shotLog": [],
         "stats": {
           "passes": 0,
           "shots": 0,
           "tackles": 0
         },
         "carrier": null,
+        "ball": {
+          "x": 1010,
+          "y": 335,
+          "z": 26,
+          "vx": 640,
+          "vy": -70,
+          "kind": "loose",
+          "lastKicker": null
+        },
+        "players": [
+          {
+            "name": "Bagas",
+            "x": 156,
+            "y": 370,
+            "dec": null
+          },
+          {
+            "name": "Rian",
+            "x": 945,
+            "y": 370,
+            "dec": null
+          },
+          {
+            "name": "Dimas",
+            "x": 749,
+            "y": 467,
+            "dec": null
+          },
+          {
+            "name": "Fajar",
+            "x": 1154,
+            "y": 405,
+            "dec": null
+          },
+          {
+            "name": "Ilham",
+            "x": 988,
+            "y": 282,
+            "dec": null
+          },
+          {
+            "name": "Tegar",
+            "x": 814,
+            "y": 423,
+            "dec": null
+          }
+        ],
         "controlled": "Rian",
-        "fps": 58
+        "fps": 40
       }
     },
     "3-celebrate.jpg": {
@@ -50,14 +146,62 @@
           "biru": 1
         },
         "goals": [],
+        "shotLog": [],
         "stats": {
           "passes": 0,
           "shots": 0,
           "tackles": 0
         },
         "carrier": "Rian",
+        "ball": {
+          "x": 640,
+          "y": 370,
+          "z": 0,
+          "vx": 0,
+          "vy": 0,
+          "kind": "loose",
+          "lastKicker": null
+        },
+        "players": [
+          {
+            "name": "Bagas",
+            "x": 186,
+            "y": 370,
+            "dec": null
+          },
+          {
+            "name": "Rian",
+            "x": 1094,
+            "y": 240,
+            "dec": null
+          },
+          {
+            "name": "Dimas",
+            "x": 984,
+            "y": 310,
+            "dec": null
+          },
+          {
+            "name": "Fajar",
+            "x": 1144,
+            "y": 370,
+            "dec": null
+          },
+          {
+            "name": "Ilham",
+            "x": 749,
+            "y": 458,
+            "dec": null
+          },
+          {
+            "name": "Tegar",
+            "x": 640,
+            "y": 282,
+            "dec": null
+          }
+        ],
         "controlled": "Rian",
-        "fps": 37
+        "fps": 38
       }
     },
     "4-fulltime.jpg": {
@@ -70,55 +214,296 @@
           "biru": 2
         },
         "goals": [],
+        "shotLog": [],
         "stats": {
           "passes": 0,
           "shots": 0,
           "tackles": 0
         },
         "carrier": "Rian",
+        "ball": {
+          "x": 640,
+          "y": 370,
+          "z": 0,
+          "vx": 0,
+          "vy": 0,
+          "kind": "loose",
+          "lastKicker": null
+        },
+        "players": [
+          {
+            "name": "Bagas",
+            "x": 205,
+            "y": 370,
+            "dec": null
+          },
+          {
+            "name": "Rian",
+            "x": 616,
+            "y": 370,
+            "dec": null
+          },
+          {
+            "name": "Dimas",
+            "x": 509,
+            "y": 467,
+            "dec": null
+          },
+          {
+            "name": "Fajar",
+            "x": 1075,
+            "y": 370,
+            "dec": null
+          },
+          {
+            "name": "Ilham",
+            "x": 771,
+            "y": 273,
+            "dec": null
+          },
+          {
+            "name": "Tegar",
+            "x": 771,
+            "y": 467,
+            "dec": null
+          }
+        ],
         "controlled": "Rian",
-        "fps": 56
+        "fps": 42
       }
     },
     "interactive": {
       "phase": "play",
-      "clock": 3.6664999999999943,
+      "clock": 3.699399999999997,
       "score": {
         "merah": 0,
         "biru": 0
       },
       "goals": [],
+      "shotLog": [
+        {
+          "outcome": "saved:Fajar",
+          "team": "merah",
+          "clock": 2.2996000000000003
+        }
+      ],
       "stats": {
-        "passes": 2,
+        "passes": 1,
         "shots": 1,
         "tackles": 0
       },
-      "carrier": "Tegar",
+      "carrier": "Ilham",
+      "ball": {
+        "x": 770,
+        "y": 288,
+        "z": 0,
+        "vx": 0,
+        "vy": 0,
+        "kind": "held",
+        "lastKicker": "Fajar"
+      },
+      "players": [
+        {
+          "name": "Bagas",
+          "x": 122,
+          "y": 332,
+          "dec": "none"
+        },
+        {
+          "name": "Rian",
+          "x": 1100,
+          "y": 356,
+          "dec": null
+        },
+        {
+          "name": "Dimas",
+          "x": 828,
+          "y": 335,
+          "dec": "none"
+        },
+        {
+          "name": "Fajar",
+          "x": 1158,
+          "y": 332,
+          "dec": "none"
+        },
+        {
+          "name": "Ilham",
+          "x": 787,
+          "y": 302,
+          "dec": "dribble"
+        },
+        {
+          "name": "Tegar",
+          "x": 873,
+          "y": 430,
+          "dec": "none"
+        }
+      ],
       "controlled": "Rian",
-      "fps": 49
+      "fps": 41
     },
     "demoFullTime": {
       "phase": "fulltime",
       "clock": 120,
       "score": {
-        "merah": 0,
-        "biru": 1
+        "merah": 4,
+        "biru": 3
       },
       "goals": [
         {
+          "team": "merah",
+          "clock": 6.3991999999999996,
+          "scorer": "Rian"
+        },
+        {
           "team": "biru",
-          "clock": 94.11680000000014,
+          "clock": 14.132000000000001,
           "scorer": "Ilham"
+        },
+        {
+          "team": "merah",
+          "clock": 20.529599999999995,
+          "scorer": "Rian"
+        },
+        {
+          "team": "biru",
+          "clock": 28.397599999999972,
+          "scorer": "Ilham"
+        },
+        {
+          "team": "merah",
+          "clock": 98.92800000000014,
+          "scorer": "Rian"
+        },
+        {
+          "team": "biru",
+          "clock": 106.66000000000012,
+          "scorer": "Ilham"
+        },
+        {
+          "team": "merah",
+          "clock": 115.06000000000004,
+          "scorer": "Rian"
+        }
+      ],
+      "shotLog": [
+        {
+          "outcome": "goal",
+          "team": "merah",
+          "clock": 6.3991999999999996
+        },
+        {
+          "outcome": "goal",
+          "team": "biru",
+          "clock": 14.132000000000001
+        },
+        {
+          "outcome": "goal",
+          "team": "merah",
+          "clock": 20.529599999999995
+        },
+        {
+          "outcome": "goal",
+          "team": "biru",
+          "clock": 28.397599999999972
+        },
+        {
+          "outcome": "bounce",
+          "team": "merah",
+          "clock": 34.664799999999985
+        },
+        {
+          "outcome": "post",
+          "team": "merah",
+          "clock": 48.92960000000008
+        },
+        {
+          "outcome": "saved:Ilham",
+          "team": "merah",
+          "clock": 64.7960000000002
+        },
+        {
+          "outcome": "saved:Dimas",
+          "team": "biru",
+          "clock": 67.72880000000022
+        },
+        {
+          "outcome": "saved:Rian",
+          "team": "biru",
+          "clock": 89.46160000000017
+        },
+        {
+          "outcome": "goal",
+          "team": "merah",
+          "clock": 98.92800000000014
+        },
+        {
+          "outcome": "goal",
+          "team": "biru",
+          "clock": 106.66000000000012
+        },
+        {
+          "outcome": "goal",
+          "team": "merah",
+          "clock": 115.06000000000004
         }
       ],
       "stats": {
-        "passes": 13,
-        "shots": 8,
+        "passes": 3,
+        "shots": 13,
         "tackles": 0
       },
-      "carrier": "Dimas",
-      "controlled": "Dimas",
-      "fps": 33
+      "carrier": null,
+      "ball": {
+        "x": 307,
+        "y": 417,
+        "z": 32,
+        "vx": -654,
+        "vy": 81,
+        "kind": "shot",
+        "lastKicker": "Ilham"
+      },
+      "players": [
+        {
+          "name": "Bagas",
+          "x": 122,
+          "y": 391,
+          "dec": "none"
+        },
+        {
+          "name": "Rian",
+          "x": 526,
+          "y": 346,
+          "dec": "none"
+        },
+        {
+          "name": "Dimas",
+          "x": 437,
+          "y": 400,
+          "dec": "none"
+        },
+        {
+          "name": "Fajar",
+          "x": 1158,
+          "y": 391,
+          "dec": "none"
+        },
+        {
+          "name": "Ilham",
+          "x": 553,
+          "y": 386,
+          "dec": "none"
+        },
+        {
+          "name": "Tegar",
+          "x": 733,
+          "y": 391,
+          "dec": "none"
+        }
+      ],
+      "controlled": "Ilham",
+      "fps": 40
     }
   },
   "consoleErrors": [],
